@@ -45,6 +45,9 @@ return {
         formatters_by_ft = {
           cs = { "csharpier" }
         },
+        format_after_save = {
+          lsp_format = "fallback",
+        },
       })
 
       vim.keymap.set("n", "<leader>cf", function() require("conform").format { async = true } end,
