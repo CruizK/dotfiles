@@ -2,6 +2,7 @@ return {
   {
     "neovim/nvim-lspconfig",
     dependencies = {
+      'stevearc/conform.nvim',
       'williamboman/mason.nvim',
       'williamboman/mason-lspconfig.nvim',
       'Hoffs/omnisharp-extended-lsp.nvim',
@@ -44,9 +45,16 @@ return {
         }
       })
 
-      if vim.fn.has("win32") then
-        --require("config.plugins.lsp").omnisharp_setup(capabilities)
-      end
+      vim.lsp.enable('roslyn_ls')
+
+      require('conform').setup({
+        formatters_by_ft = {
+          cs = { "csharpier" }
+        },
+        format_after_save = {
+          lsp_format = "fallback",
+        },
+      })
 
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),

@@ -23,6 +23,7 @@ return {
       "--glob=!**/dist/*",
       "--glob=!**/.oh-my-zsh/*",
       "--glob=!**/.tmux/*",
+      "--glob=!*.{asset,meta,unity,xsd,uxml,dll,xml,inputactions,ttf,data,png,bytes}",
     }
 
     require('telescope').setup {
@@ -53,7 +54,8 @@ return {
             "--strip-cwd-prefix",
             "--hidden",
             "--follow",
-            "--exclude", ".git"
+            "--exclude", ".git",
+            "--exclude", "*.meta" -- Unity
           }
         }
       },
@@ -95,6 +97,4 @@ return {
       builtin.find_files { cwd = vim.fs.joinpath(vim.fn.stdpath('data'), 'lazy') }
     end, { desc = "[F]ind [N]eovim [D]ata" })
   end
-
-
 }

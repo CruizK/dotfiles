@@ -45,6 +45,11 @@ return {
     dap.listeners.after.event_initialized['dapui_config'] = dapui.open
     dap.listeners.after.event_terminated['dapui_config'] = dapui.close
     dap.listeners.before.event_exited['dapui_config'] = dapui.close
+
+    if require('config.os').iswin32 then
+      local dap_config = require('config.plugins.dap')
+      dap_config.setup_vstuc()
+    end
   end
 
 }

@@ -66,12 +66,15 @@ M.on_attach = function(args)
 
   -- Setup auto format on save
   if client:supports_method('textDocument/formatting', nil) then
-    vim.api.nvim_create_autocmd('BufWritePre', {
-      buffer = args.buf,
-      callback = function()
-        vim.lsp.buf.format({ bufnr = args.buf, id = client.id })
-      end
-    })
+    -- We don't setup format on save for windows since it lags lol
+    if not require('config.os').iswin32 then
+      vim.api.nvim_create_autocmd('BufWritePre', {
+        buffer = args.buf,
+        callback = function()
+          vim.lsp.buf.format({ bufnr = args.buf, id = client.id })
+        end
+      })
+    end
   end
 end
 
