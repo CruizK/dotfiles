@@ -7,6 +7,7 @@ return {
       templates = {}
     })
 
+    local nx_overseer_config = require('config.plugins.overseer_nx')
     --- Only setup for wsl
     if require('config.os').iswsl then
       local overseer_config = require('config.plugins.overseer')
@@ -20,6 +21,9 @@ return {
         overseer_config.zig_tasks()
       )
     end
+    overseer.register_template(
+      nx_overseer_config.nx_commands()
+    )
 
     vim.keymap.set('n', '<leader>osr', '<cmd>OverseerRun<CR>')
     vim.keymap.set('n', '<leader>ost', '<cmd>OverseerToggle<CR>')

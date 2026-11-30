@@ -74,13 +74,20 @@ return {
     require('telescope').load_extension("ui-select")
     local builtin = require("telescope.builtin")
 
+    vim.keymap.set("n", "<leader>fd", function()
+      local cmd =
+      "{ git diff --name-only $(git merge-base main HEAD); git ls-files --others --exclude-standard; } | sort -u"
+      require('telescope.builtin').git_files({
+        git_command = { "bash", "-c", cmd },
+        prompt_title = "Changed files"
+      })
+    end, { desc = "[F]ind [D]iff" })
     vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "[F]ind [H]elp" })
     vim.keymap.set("n", "<leader>fo", builtin.oldfiles, { desc = "[F]ind [O]ldfiles" })
     vim.keymap.set("n", "<leader>ff", function()
       builtin.find_files { path_display = { "truncate" } }
     end, { desc = "[F]ind [F]iles" })
     vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "[F]ind [G]rep" })
-    vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "[F]ind [D]iagnostic" })
     vim.keymap.set("n", "<leader>fc", function()
       builtin.find_files { cwd = vim.fn.stdpath('config') }
     end, { desc = "[F]ind [C]onfig" })

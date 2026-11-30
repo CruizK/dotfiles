@@ -29,7 +29,7 @@ return {
       })
 
       vim.api.nvim_create_autocmd('FileType', {
-        pattern = { 'lua', 'python', 'javascript', 'typescript', 'markdown', 'toml', 'bash' },
+        pattern = { 'lua', 'python', 'javascript', 'typescript', 'markdown', 'toml', 'bash', 'astro', 'typescriptreact', 'tsx' },
         callback = function()
           vim.treesitter.start()
         end

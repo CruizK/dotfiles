@@ -23,8 +23,12 @@ return {
       require("mason-lspconfig").setup {
         ensure_installed = {
           "lua_ls",
-          "pyright",
+          "ty",
           "ts_ls"
+        },
+        automatic_enable = {
+          -- still installed via mason; keep it from starting alongside ty
+          exclude = { "pyright" },
         },
       }
       local capabilities = require('blink.cmp').get_lsp_capabilities()

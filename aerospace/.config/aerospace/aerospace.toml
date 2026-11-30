@@ -34,6 +34,11 @@ on-window-detected = [
         run = "layout floating"
     },
     {
+        # Get's things like the google meet floating window
+        if = "test %{app-bundle-id} = com.tinyspeck.slackmacgap && test %{window-title} ~= Huddle",
+        run = "layout floating"
+    },
+    {
         if = "test %{app-name} ~= 1Password",
         run = "layout floating"
     },
